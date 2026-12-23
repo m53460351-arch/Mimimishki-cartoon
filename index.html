@@ -1,0 +1,336 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ми-ми-мишки — Смотреть все серии онлайн</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f1014;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+        header {
+            background-color: #181a20;
+            padding: 16px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 1px solid #2a2d37;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ff9800;
+            letter-spacing: 0.5px;
+        }
+        .logo span {
+            color: #ffffff;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .search-input {
+            background: #232630;
+            border: 1px solid #323644;
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            width: 240px;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus {
+            border-color: #ff9800;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px 20px 60px;
+        }
+        .player-section {
+            background: #181a20;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            margin-bottom: 35px;
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: #000;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .now-playing {
+            padding: 20px 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        .now-playing-text {
+            flex: 1;
+            min-width: 250px;
+        }
+        .now-playing h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .now-playing p {
+            color: #9ea4b3;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+        .next-btn {
+            background: #ff9800;
+            color: #000;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, background 0.2s;
+            white-space: nowrap;
+        }
+        .next-btn:hover {
+            background: #ffa726;
+            transform: scale(1.03);
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .episodes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+        }
+        .episode-card {
+            background: #181a20;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            border: 2px solid transparent;
+        }
+        .episode-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border-color: #3a3f4d;
+        }
+        .episode-card.active {
+            border-color: #ff9800;
+            background: #20232b;
+        }
+        .thumb-box {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: #000;
+            overflow: hidden;
+        }
+        .thumb-box img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .episode-card:hover .play-overlay,
+        .episode-card.active .play-overlay {
+            opacity: 1;
+        }
+        .play-btn {
+            background: #ff9800;
+            color: #000;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+        .episode-info {
+            padding: 16px;
+        }
+        .episode-num {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #ff9800;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .episode-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #fff;
+        }
+        @media (max-width: 600px) {
+            header {
+                padding: 14px 16px;
+            }
+            .logo {
+                font-size: 22px;
+            }
+            .search-input {
+                width: 100%;
+            }
+            .header-controls {
+                width: 100%;
+            }
+            .now-playing h1 {
+                font-size: 18px;
+            }
+            .episodes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">МИ-МИ-<span>МИШКИ</span></div>
+        <div class="header-controls">
+            <input type="text" id="searchInput" class="search-input" placeholder="Поиск серии...">
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="player-section">
+            <div class="video-wrapper">
+                <iframe id="mainPlayer"
+                    src="https://youtube.com"
+                    title="Видеоплеер Ми-ми-мишки"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="now-playing">
+                <div class="now-playing-text">
+                    <h1 id="currentTitle">1. Звёздная история</h1>
+                    <p id="currentDesc">Кеша и Тучка отправляются навстречу приключениям и смотрят на звёзды.</p>
+                </div>
+                <button class="next-btn" id="nextBtn">Следующая серия ⏭</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">Все серии и сборники про Кешу, Тучку и друзей</h2>
+        <div class="episodes-grid" id="episodesGrid"></div>
+    </div>
+
+    <script>
+        const episodes = [
+            { id: "glaiaZaJDsg", num: "Серия 1", title: "Звёздная история", desc: "Кеша и Тучка отправляются навстречу приключениям и смотрят на звёзды." },
+            { id: "HIAcT5roxWY", num: "Сборник", title: "Большое путешествие", desc: "Длинный выпуск про дальние поездки и открытия друзей." },
+            { id: "yHZabs7BOBk", num: "Сборник", title: "Про силу и отвагу", desc: "Истории о смелости, взаимовыручке и настоящих подвигах." },
+            { id: "-W93uX-RCwg", num: "Сборник", title: "Весёлые серии подряд", desc: "Самые смешные проделки Кеши, Тучки, Лисички и Цыпы." },
+            { id: "5quDpn9NmXM", num: "Сборник", title: "Про любовь и дружбу", desc: "Добрые истории о том, как важно помогать и поддерживать друзей." },
+            { id: "MT-b4flwQCE", num: "Новые серии", title: "Свежие приключения в лесу", desc: "Новые изобретения Кеши и загадки природы от Тучки." },
+            { id: "sGZwe4EegN0", num: "Сборник", title: "Дни рождения Ми-ми-мишек", desc: "Праздничные серии, подарки и весёлые сюрпризы для друзей." },
+            { id: "6JwBFLTcJpU", num: "Сборник", title: "Забавные серии подряд", desc: "Весёлые приключения медвежат и енотов Сани и Сони." },
+            { id: "H5_WxEaA-j0", num: "Сборник", title: "Про сказочных монстров", desc: "Загадочные истории и тайны волшебного леса." },
+            { id: "yPWOCd5Zbbo", num: "8 сезон", title: "Топ серии 8 сезона", desc: "Подборка лучших серий восьмого сезона подряд." },
+            { id: "So-sOeKAkpw", num: "Сборник", title: "Большой выпуск — Все серии подряд", desc: "Длинный сборник приключений для долгого просмотра без перерыва." },
+            { id: "UDUaxrRkrK0", num: "Выпуск", title: "Необычные изобретения Кеши", desc: "Кеша снова строит невероятные машины, а друзья ему помогают." },
+            { id: "bCoc9oahiDo", num: "Сборник", title: "Добрые мультики для всей семьи", desc: "Уютные и спокойные истории для просмотра всей семьёй." },
+            { id: "AoaQ1uXJXzQ", num: "Лучшее", title: "Лучшие эпизоды с Кешей и Тучкой", desc: "Подборка самых любимых зрителями серий подряд." },
+            { id: "baZtNgj43to", num: "Свежий выпуск", title: "Новые серии про девочек и природу", desc: "Истории с Лисичкой, Соней и прогулками по лесу." }
+        ];
+
+        let activeEpisodeIndex = 0;
+
+        const grid = document.getElementById('episodesGrid');
+        const player = document.getElementById('mainPlayer');
+        const currentTitle = document.getElementById('currentTitle');
+        const currentDesc = document.getElementById('currentDesc');
+        const nextBtn = document.getElementById('nextBtn');
+        const searchInput = document.getElementById('searchInput');
+
+        function playVideo(index, autoplay = true) {
+            const ep = episodes[index];
+            activeEpisodeIndex = index;
+            player.src = `https://youtube.com{ep.id}?${autoplay ? 'autoplay=1&' : ''}rel=0`;
+            currentTitle.textContent = `${index + 1}. ${ep.title}`;
+            currentDesc.textContent = ep.desc;
+            renderEpisodes(searchInput.value);
+            if (autoplay) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function renderEpisodes(filterText = '') {
+            grid.innerHTML = '';
+            const query = filterText.toLowerCase().trim();
+
+            episodes.forEach((ep, index) => {
+                if (query && !ep.title.toLowerCase().includes(query) && !ep.desc.toLowerCase().includes(query)) {
+                    return;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'episode-card' + (index === activeEpisodeIndex ? ' active' : '');
+                card.innerHTML = `
+                    <div class="thumb-box">
+                        <img src="https://ytimg.com{ep.id}/hqdefault.jpg" alt="${ep.title}">
+                        <div class="play-overlay">
+                            <div class="play-btn">${index === activeEpisodeIndex ? 'Сейчас играет' : '▶ Смотреть'}</div>
+                        </div>
+                    </div>
+                    <div class="episode-info">
+                        <div class="episode-num">${ep.num}</div>
+                        <div class="episode-title">${ep.title}</div>
+                    </div>
+                `;
+                card.onclick = () => playVideo(index, true);
+                grid.appendChild(card);
+            });
+        }
+
+        nextBtn.onclick = () => {
+            const nextIndex = (activeEpisodeIndex + 1) % episodes.length;
+            playVideo(nextIndex, true);
+        };
+
+        searchInput.oninput = (e) => {
+            renderEpisodes(e.target.value);
+        };
+
+        renderEpisodes();
+    </script>
+</body>
+</html>
