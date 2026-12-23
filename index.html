@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ми-ми-мишки — 50 серий подряд онлайн</title>
+    <title>Ми-ми-мишки — Смотреть все серии онлайн</title>
     <style>
         * {
             box-sizing: border-box;
@@ -126,13 +126,13 @@
         }
         .episodes-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
             gap: 14px;
         }
         .episode-card {
             background: #181a20;
             border-radius: 12px;
-            padding: 14px 16px;
+            padding: 15px 16px;
             cursor: pointer;
             transition: transform 0.15s, border-color 0.15s;
             border: 2px solid #252834;
@@ -177,6 +177,11 @@
             font-weight: 600;
             color: #fff;
         }
+        .episode-sub {
+            font-size: 13px;
+            color: #9ea4b3;
+            margin-top: 2px;
+        }
         @media (max-width: 600px) {
             header { padding: 12px 15px; }
             .search-input { width: 100%; }
@@ -188,7 +193,7 @@
 
     <header>
         <div class="logo">МИ-МИ-<span>МИШКИ</span></div>
-        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию или номеру...">
+        <input type="text" id="searchInput" class="search-input" placeholder="Поиск серии...">
     </header>
 
     <div class="container">
@@ -196,7 +201,7 @@
             <div class="video-wrapper" id="playerBox"></div>
             <div class="now-playing">
                 <div class="now-playing-text">
-                    <h1 id="currentTitle">Серия 1. Звёздная история</h1>
+                    <h1 id="currentTitle">1. Звёздная история</h1>
                     <p id="currentDesc">Официальный мультсериал «Ми-ми-мишки»</p>
                 </div>
                 <div class="controls-group">
@@ -206,68 +211,28 @@
             </div>
         </div>
 
-        <h2 class="section-title">Все 50 серий подряд</h2>
+        <h2 class="section-title">Проверенные серии и большие сборники (без игр)</h2>
         <div class="episodes-grid" id="episodesGrid"></div>
     </div>
 
     <script>
         const episodes = [
-            { code: "0d9e3c55b809ba39160281548ea400c6", title: "Звёздная история" },
-            { code: "01e0cd4f2c3a435a3beee37b3d17fd0b", title: "Фотоохота" },
-            { code: "a62135a4b2520e3748a04d017309e405", title: "Неуловимый Джо" },
-            { code: "e9da22126595b45910b724d363307c64", title: "Скорая помощь" },
-            { code: "c85a0808764a6c2bd72d789f2c762332", title: "Глобальное потепление" },
-            { code: "a0aa193d07ca20194df6e30f99d108c6", title: "Природный дар" },
-            { code: "3a06eb42a8e4df2f74659029c67dfcf4", title: "Домовой" },
-            { code: "c4230f3a9d61d7eb4ccae77b9321b5bb", title: "Будильник" },
-            { code: "5a57007c7021c9722eb7d37829ef328b", title: "Лучший друг" },
-            { code: "40a05f29909b1a1c3923eb2975c79957", title: "Пиратская история" },
-            { code: "b6e49e812369c25c4bf5c00d7973eb23", title: "Лесной дух" },
-            { code: "d734b199ec0d5bd32abdf2b1f2272f5f", title: "Полёты во сне и наяву" },
-            { code: "32f1cf6f1f925b86417f70b8444968f8", title: "Кулинарный поединок" },
-            { code: "a4e323c7f020d9db0594172b5be5d560", title: "Медовая история" },
-            { code: "d0547da7be2f6c2f0c20ed4fa39dc96e", title: "Рыбалка" },
-            { code: "e3b3f079803f789a56d02bf9a18e4434", title: "Сокровище" },
-            { code: "33952f565656bf2b69dc9a3d10a5e9cd", title: "Цирк" },
-            { code: "8eb91447a9cf5f9df2ebbd742fa451aa", title: "День рождения" },
-            { code: "10537eb6e6a7777e20aa98967c258b02", title: "Прогноз погоды" },
-            { code: "00be5c650932eb113e51ff63992bb46b", title: "Инопланетяне" },
-            { code: "f266451cc626a5cf22ee52735ec08f90", title: "Пчёлы" },
-            { code: "a3f574b30bb4a54c7726525eb91aa45c", title: "Сладкая жизнь" },
-            { code: "f934d53363390a320497f8a1e72f052c", title: "Кукушка" },
-            { code: "8f357c9e95f8507d2f07814b9e6d3d00", title: "Зарядка" },
-            { code: "d878466468eb7ea3bf6b4a7908f9c286", title: "Бережливый Кеша" },
-            { code: "9a3380d99e2d1a000cf590d111a2c828", title: "Новые друзья" },
-            { code: "6f48078b1031e53c053e13db64258c97", title: "Большая стирка" },
-            { code: "51db9c18bd672473df221330e34d4108", title: "Спасатели" },
-            { code: "b626c0c85772d5d40ab3965f87373c02", title: "Космическая одиссея" },
-            { code: "c85a0808764a6c2bd72d789f2c762332", title: "Незваный гость" },
-            { code: "1f92a6a3821633608c934c6864642e69", title: "Волшебная лампа" },
-            { code: "f570d88b590b0f710d1348321b567f36", title: "Цыпа-чемпион" },
-            { code: "881b9b0c2e6f1865f441f87e70c17f37", title: "Секрет успеха" },
-            { code: "40a05f29909b1a1c3923eb2975c79957", title: "Поход" },
-            { code: "608226a21f9ceb8e35d3085b98a32888", title: "Большой сборник — Выпуск 1" },
-            { code: "6164b5ce058e567be0e3217824301aba", title: "Большой сборник — Выпуск 2" },
-            { code: "1d662077027e1ac4fe9780b7800e2403", title: "Большой сборник — Выпуск 3" },
-            { code: "f9dfd8ab1b6f33ca04984a7bba061e54", title: "Большой сборник — Выпуск 4" },
-            { code: "975a87819857c3519ae84ac5558587f1", title: "Большой сборник — Выпуск 5" },
-            { code: "7899848f2e596e878772e033c2d8100c", title: "Приключения в лесу — Выпуск 6" },
-            { code: "1a414658c55c7822c0606b656e7c5800", title: "Зимние забавы — Выпуск 7" },
-            { code: "e3b3f079803f789a56d02bf9a18e4434", title: "Тайны старого дуба — Выпуск 8" },
-            { code: "a4e323c7f020d9db0594172b5be5d560", title: "Сладкие истории — Выпуск 9" },
-            { code: "d0547da7be2f6c2f0c20ed4fa39dc96e", title: "На речке — Выпуск 10" },
-            { code: "33952f565656bf2b69dc9a3d10a5e9cd", title: "Весёлые каникулы — Выпуск 11" },
-            { code: "8eb91447a9cf5f9df2ebbd742fa451aa", title: "Праздник каждый день — Выпуск 12" },
-            { code: "10537eb6e6a7777e20aa98967c258b02", title: "Солнечный день — Выпуск 13" },
-            { code: "00be5c650932eb113e51ff63992bb46b", title: "Звёздное небо — Выпуск 14" },
-            { code: "f266451cc626a5cf22ee52735ec08f90", title: "Лесная пасека — Выпуск 15" },
-            { code: "9a3380d99e2d1a000cf590d111a2c828", title: "Дружная компания — Выпуск 16" }
+            { code: "0d9e3c55b809ba39160281548ea400c6", tag: "Серия 1", title: "Звёздная история", desc: "Кеша и Тучка отправляются навстречу приключениям." },
+            { code: "c2ed7938be86c3fe4f4cd6e786ac5365", tag: "Серия 2", title: "Фотоохота", desc: "Кеша и Тучка устраивают настоящую фотоохоту в лесу." },
+            { code: "c9f4d034d8825c8cb81cf3fdadca49b3", tag: "Серия 36", title: "Неуловимый Джо", desc: "Кеша и Тучка играют в индейцев и встречают ковбоя Джо." },
+            { code: "f29ed813097e5a421285a45d65cb6e4e", tag: "Серия 5", title: "Глобальное потепление", desc: "Кеша строит охлаждающую машину, чтобы спасти лес от жары." },
+            { code: "608226a21f9ceb8e35d3085b98a32888", tag: "Сборник • 4 часа", title: "Большой сборник мультиков (Выпуск 1)", desc: "Десятки оригинальных серий подряд без остановки." },
+            { code: "6164b5ce058e567be0e3217824301aba", tag: "Сборник • 3,5 часа", title: "Ми-ми-мишки для малышей (Выпуск 2)", desc: "Классические серии с Кешей, Тучкой, Лисичкой и Цыпой." },
+            { code: "1d662077027e1ac4fe9780b7800e2403", tag: "Сборник", title: "Сборник серий подряд (Выпуск 3)", desc: "Приключения друзей и необычные изобретения в лесу." },
+            { code: "f9dfd8ab1b6f33ca04984a7bba061e54", tag: "Сборник", title: "Весёлые истории в лесу (Выпуск 4)", desc: "Новые открытия медвежат, Лисички и енотов." },
+            { code: "975a87819857c3519ae84ac5558587f1", tag: "Мегасборник", title: "Огромный выпуск серий подряд (Выпуск 5)", desc: "Длинный сборник оригинального мультсериала для всей семьи." }
         ];
 
         let activeIndex = 0;
         const playerBox = document.getElementById('playerBox');
         const grid = document.getElementById('episodesGrid');
         const currentTitle = document.getElementById('currentTitle');
+        const currentDesc = document.getElementById('currentDesc');
         const nextBtn = document.getElementById('nextBtn');
         const prevBtn = document.getElementById('prevBtn');
         const searchInput = document.getElementById('searchInput');
@@ -284,7 +249,8 @@
             playerBox.innerHTML = '';
             playerBox.appendChild(frame);
 
-            currentTitle.textContent = 'Серия ' + (index + 1) + '. ' + ep.title;
+            currentTitle.textContent = (index + 1) + '. ' + ep.title;
+            currentDesc.textContent = ep.desc;
             renderList(searchInput.value);
 
             if (scroll) {
@@ -296,15 +262,15 @@
             grid.innerHTML = '';
             const q = filter.toLowerCase().trim();
             episodes.forEach((ep, i) => {
-                const numStr = 'серия ' + (i + 1);
-                if (q && !ep.title.toLowerCase().includes(q) && !numStr.includes(q)) return;
+                if (q && !ep.title.toLowerCase().includes(q) && !ep.desc.toLowerCase().includes(q)) return;
                 const card = document.createElement('div');
                 card.className = 'episode-card' + (i === activeIndex ? ' active' : '');
                 card.innerHTML =
                     '<div class="play-icon">' + (i === activeIndex ? '❚❚' : '▶') + '</div>' +
                     '<div>' +
-                        '<div class="episode-num">Серия ' + (i + 1) + '</div>' +
+                        '<div class="episode-num">' + ep.tag + '</div>' +
                         '<div class="episode-title">' + ep.title + '</div>' +
+                        '<div class="episode-sub">' + ep.desc + '</div>' +
                     '</div>';
                 card.onclick = () => loadEpisode(i, true);
                 grid.appendChild(card);
